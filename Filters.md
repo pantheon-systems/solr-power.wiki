@@ -11,6 +11,7 @@ Available filters:
 * [solr_post_types](#solr_post_types)
 * [solr_allow_ajax](#solr_allow_ajax)
 * [solr_allow_admin](#solr_allow_admin)
+* [solr_max_search_results](#solr_max_search_results)
 
 
 ### solr_scheme
@@ -154,3 +155,13 @@ function filter_solr_allow_admin( $flag ) {
 add_filter( 'solr_allow_admin', 'filter_solr_allow_admin', 10, 1 );
 ```
 
+### solr_max_search_results
+Filer the maximum number of results possible from either search or `WP_Query`. Defaults to `50,000`. Note setting `post_per_page` will *not* override this limit.
+
+```
+function filter_solr_max_results( $num_results ) {
+	// Default is 50,000. Change $num_results to fit your needs.
+	return $num_results;
+}
+add_filter( 'solr_max_search_results', 'filter_solr_max_results', 10, 1 );
+```
