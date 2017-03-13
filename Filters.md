@@ -12,6 +12,7 @@ Available filters:
 * [solr_allow_ajax](#solr_allow_ajax)
 * [solr_allow_admin](#solr_allow_admin)
 * [solr_max_search_results](#solr_max_search_results)
+* [solr_build_document](#solr_build_document)
 
 
 ### solr_scheme
@@ -164,4 +165,18 @@ function filter_solr_max_results( $num_results ) {
 	return $num_results;
 }
 add_filter( 'solr_max_search_results', 'filter_solr_max_results', 10, 1 );
+```
+
+### solr_build_document
+Filter the generated Solr document.
+`@param object $doc Generated Solr document.`
+`@param object $post_info Original post object.`
+```
+function filter_solr_build_document( $doc, $post_info ) {
+	$doc->addField( 'my_field_key', $my_field_value );
+
+	return $doc;
+}
+
+add_filter( 'solr_build_document', 'filter_solr_build_document', 10, 2 );
 ```
