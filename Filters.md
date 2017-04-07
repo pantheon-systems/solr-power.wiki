@@ -9,6 +9,7 @@ Available filters:
 * [solr_facet_searchbox](#solr_facet_searchbox)
 * [solr_index_custom_fields](#solr_index_custom_fields)
 * [solr_post_types](#solr_post_types)
+* [solr_post_status](#solr_post_status)
 * [solr_allow_ajax](#solr_allow_ajax)
 * [solr_allow_admin](#solr_allow_admin)
 * [solr_max_search_results](#solr_max_search_results)
@@ -179,4 +180,15 @@ function filter_solr_build_document( $doc, $post_info ) {
 }
 
 add_filter( 'solr_build_document', 'filter_solr_build_document', 10, 2 );
+```
+
+### solr_post_status
+Filter the post status(es) indexed by Solr.
+`@param array $post_statuses post statuses indexed by Solr.`
+```
+function filter_solr_post_statuses( $post_statuses ) {
+	return array_push( $post_statuses, 'draft' );
+}
+
+add_filter( 'solr_post_status', 'filter_solr_post_statuses', 10, 1 );
 ```
