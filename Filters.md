@@ -14,6 +14,7 @@ Available filters:
 * [solr_allow_admin](#solr_allow_admin)
 * [solr_max_search_results](#solr_max_search_results)
 * [solr_build_document](#solr_build_document)
+* [solr_boost_query](#solr_boost_query)
 
 
 ### solr_scheme
@@ -191,4 +192,15 @@ function filter_solr_post_statuses( $post_statuses ) {
 }
 
 add_filter( 'solr_post_status', 'filter_solr_post_statuses', 10, 1 );
+```
+
+### solr_boost_query
+Filter the fields boosted Solr. Defaults is `post_title^25 post_content^50`
+`@param string $solr_boost_query String of items, with their boost applied.`
+```
+function filter_solr_boost_query( $solr_boost_query ) {
+	return 'post_author^10 post_title^25 post_content^50';
+}
+
+add_filter( 'solr_post_status', 'filter_solr_boost_query', 10, 1 );
 ```
