@@ -202,5 +202,5 @@ function filter_solr_boost_query( $solr_boost_query ) {
 	return 'post_author^10 post_title^25 post_content^50';
 }
 
-add_filter( 'solr_post_status', 'filter_solr_boost_query', 10, 1 );
+add_filter( 'solr_boost_query', 'filter_solr_boost_query', 10, 1 );
 ```
