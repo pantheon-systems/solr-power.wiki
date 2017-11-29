@@ -116,9 +116,9 @@ add_filter( 'solr_facet_searchbox', 'filter_solr_facet_searchbox', 10, 1 );
 Filter the list of custom field slugs available to index.
 
 ```
-function filter_solr_index_custom_fields( $facet_on_custom_fields ) {
+function filter_solr_index_custom_fields( $custom_fields ) {
 	// alter the list of custom fields for indexing
-	return $facet_on_custom_fields;
+	return $custom_fields;
 }
 add_filter( 'solr_index_custom_fields', 'filter_solr_index_custom_fields', 10, 1 );
 ```
