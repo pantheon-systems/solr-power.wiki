@@ -195,7 +195,7 @@ add_filter( 'solr_post_status', 'filter_solr_post_statuses', 10, 1 );
 ```
 
 ### solr_boost_query
-Filter the fields boosted Solr. Defaults is `post_title^25 post_content^50`
+Filter the fields boosted Solr. Defaults is `post_title^2 post_content^1.2`
 `@param string $solr_boost_query String of items, with their boost applied.`
 ```
 function filter_solr_boost_query( $solr_boost_query ) {
